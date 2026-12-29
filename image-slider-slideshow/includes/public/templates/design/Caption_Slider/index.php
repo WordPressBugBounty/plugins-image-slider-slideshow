@@ -72,7 +72,7 @@ $slide_duration = $data->settings['slide_duration'];
 						$data->loader->set_template_data( $item_data ); ?>	
 
  						
- 						<div class="swiper-slide"><img src="<?php echo esc_url($url['0']); ?>">
+ 						<div class="swiper-slide"><img src="<?php echo esc_url( $url['0'] ); ?>" alt="<?php echo esc_attr( Img_Slider_Helper::get_alt( $image ) ); ?>">
  							<!-- <php if(!empty($item_data['title']) || !empty($item_data['description']) ){ ?> -->
 
  							<?php if($item_data['title'] || $item_data['description'] ) { ?>	
@@ -80,26 +80,26 @@ $slide_duration = $data->settings['slide_duration'];
  							<?php if(! $data->settings['hide_title'] || ! $data->settings['hide_description']) { ?>
  								
 	 							<div class="caption-caption d-md-block" style="overflow: hidden;
-	 							background: <?php echo $data->settings['sliderColor'] ?>;
+	 							background: <?php echo esc_attr( $data->settings['sliderColor'] ); ?>;
 	 							">
 	                                <?php if ( ! $data->settings['hide_title'] && !empty($item_data['title']) ): ?>	
 	                                    <h5 style="display: inline;
-	                                    font-size: <?php echo $data->settings['titleFontSize'] ?>px;
-	                                    font-family: <?php echo $data->settings['font_family'] ?>;
-	                                    color: <?php echo $data->settings['titleColor'] ?>;
-	                                    background-color: <?php echo $data->settings['titleBgColor'] ?>;
+	                                    font-size: <?php echo esc_attr( $data->settings['titleFontSize'] ); ?>px;
+	                                    font-family: <?php echo esc_attr( $data->settings['font_family'] ); ?>;
+	                                    color: <?php echo esc_attr( $data->settings['titleColor'] ); ?>;
+	                                    background-color: <?php echo esc_attr( $data->settings['titleBgColor'] ); ?>;
 	                                    
-	                                    "><?php echo $item_data['title']; ?></h5>
+	                                    "><?php echo wp_kses_post( $item_data['title'] ); ?></h5>
 	                                <?php endif ?>
 
 	                                <?php if ( ! $data->settings['hide_description'] && !empty($item_data['description']) ): ?>
 										<p style="margin-top: 3px;
-										font-size: <?php echo $data->settings['captionFontSize'] ?>px;
-										font-family: <?php echo $data->settings['font_family'] ?>;
-	                                    color: <?php echo $data->settings['captionColor'] ?>;
-	                                    background-color: <?php echo $data->settings['captionBgColor'] ?>;
+										font-size: <?php echo esc_attr( $data->settings['captionFontSize'] ); ?>px;
+										font-family: <?php echo esc_attr( $data->settings['font_family'] ); ?>;
+	                                    color: <?php echo esc_attr( $data->settings['captionColor'] ); ?>;
+	                                    background-color: <?php echo esc_attr( $data->settings['captionBgColor'] ); ?>;
 	                                    
-										"><?php echo $item_data['description']; ?></p>
+										"><?php echo wp_kses_post( $item_data['description'] ); ?></p>
 									<?php endif ?>
                            		</div>
                            	<?php } } ?>
@@ -109,15 +109,15 @@ $slide_duration = $data->settings['slide_duration'];
 
 		</div>
 	   	<!-- Add Arrows -->
-	    <div class="img-slider-swiper-button-next" style="background-color: <?php echo $data->settings['sliderColor'] ?>;"></div>
-	    <div class="img-slider-swiper-button-prev" style="background-color: <?php echo $data->settings['sliderColor'] ?>;"></div>
+	    <div class="img-slider-swiper-button-next" style="background-color: <?php echo esc_attr( $data->settings['sliderColor'] ); ?>;"></div>
+	    <div class="img-slider-swiper-button-prev" style="background-color: <?php echo esc_attr( $data->settings['sliderColor'] ); ?>;"></div>
 	
   </div>
 
   <script type="text/javascript">
   	
-  	var auto_play = '<?php echo $auto_play; ?>';
-    var slide_duration = '<?php echo $slide_duration; ?>';
+  	var auto_play = '<?php echo absint( $auto_play ); ?>';
+    var slide_duration = '<?php echo absint( $slide_duration ); ?>';
 
     auto_play = (auto_play==1) ? { delay: slide_duration, disableOnInteraction: false,} : false;
     //console.log(auto_play);

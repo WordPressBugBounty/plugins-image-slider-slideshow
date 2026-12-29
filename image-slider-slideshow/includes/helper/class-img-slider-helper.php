@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  *  Helper Class for Image Slider
  */
@@ -24,7 +26,7 @@
 
 			if ( in_array( $name, array( 'alt', 'rel', 'title' ) ) ) {
 				$value = str_replace('<script', '&lt;script', $value );
-				$value = strip_tags( htmlspecialchars( $value ) );
+				$value = wp_strip_all_tags( htmlspecialchars( $value ) );
 				$value = preg_replace( '@<(script|style)[^>]*?>.*?</\\1>@si', '', $value );
 			}else{
 				$value = esc_attr( $value );
@@ -79,6 +81,18 @@
 
 	}
 
-   
-	
+	/**
+	 * Alternative text: the slide's own, then the media library's, then the title.
+	 */
+	public static function get_alt( $item ) {
+		if ( ! empty( $item['alt'] ) ) {
+			return $item['alt'];
+		}
+		$alt = isset( $item['id'] ) ? get_post_meta( $item['id'], '_wp_attachment_image_alt', true ) : '';
+		if ( $alt ) {
+			return $alt;
+		}
+		return isset( $item['title'] ) ? wp_strip_all_tags( $item['title'] ) : '';
+	}
+
 }

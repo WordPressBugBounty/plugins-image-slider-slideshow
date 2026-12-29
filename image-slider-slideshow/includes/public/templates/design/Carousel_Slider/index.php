@@ -82,8 +82,8 @@ $slide_duration = ($auto_play==1) ? $slide_duration : 0 ;
         width: auto;
         height: auto;
         padding: 5px 20px;
-        background: <?php echo $data->settings['controlsBgColor'] ?>; 
-        border-radius: <?php echo $data->settings['contorlsBgBorderRadius'] ?>%; 
+        background: <?php echo esc_attr( $data->settings['controlsBgColor'] ); ?>; 
+        border-radius: <?php echo esc_attr( $data->settings['contorlsBgBorderRadius'] ); ?>%; 
         background-position: -82px -22px;
         cursor: pointer;
         top: 45%;
@@ -101,8 +101,8 @@ $slide_duration = ($auto_play==1) ? $slide_duration : 0 ;
         padding: 5px 20px;
         width: auto;
         height: auto;
-        background: <?php echo $data->settings['controlsBgColor'] ?>; 
-        border-radius: <?php echo $data->settings['contorlsBgBorderRadius'] ?>%;
+        background: <?php echo esc_attr( $data->settings['controlsBgColor'] ); ?>; 
+        border-radius: <?php echo esc_attr( $data->settings['contorlsBgBorderRadius'] ); ?>%;
         cursor: pointer;
         top: 45%;
         margin-top: -25px;
@@ -115,19 +115,19 @@ $slide_duration = ($auto_play==1) ? $slide_duration : 0 ;
     }
 
     .img-slider-swiper-button-next:after, .img-slider-swiper-button-prev:after{
-        font-size: <?php echo $data->settings['contorlsFontSize'] ?>px; 
+        font-size: <?php echo esc_attr( $data->settings['contorlsFontSize'] ); ?>px; 
         font-weight: bold;
-        color: <?php echo $data->settings['controlsColor'] ?>;  
+        color: <?php echo esc_attr( $data->settings['controlsColor'] ); ?>;  
     }
 
     .img-slider-swiper-button-prev:hover,
     .img-slider-swiper-button-next:hover {
-        background: <?php echo $data->settings['controlsBgColorOnHover'] ?>;
+        background: <?php echo esc_attr( $data->settings['controlsBgColorOnHover'] ); ?>;
     }
 
     .carousel-control-prev:hover .img-slider-swiper-button-prev:after,
     .carousel-control-next:hover .img-slider-swiper-button-next:after{
-        color: <?php echo $data->settings['controlsColorOnHover'] ?>;
+        color: <?php echo esc_attr( $data->settings['controlsColorOnHover'] ); ?>;
     }
 
 </style>
@@ -191,13 +191,13 @@ foreach ( $data->images as $image ): ?>
   
  
 
-<div id="img-slider-demo" class="carousel slide" data-ride="carousel" data-interval="<?php echo $slide_duration; ?>">
+<div id="img-slider-demo" class="carousel slide" data-ride="carousel" data-interval="<?php echo absint( $slide_duration ); ?>">
 	  <!-- Indicators -->
 		<?php if ( ! $data->settings['hide_navigation'] ): ?>
 		  <ul class="carousel-indicators">
 		    <li data-target="#img-slider-demo" data-slide-to="0" class="active"></li>
 		    <?php for($x=1;$x<=$img_count-1;$x++)  { ?>
-		    	<li data-target="#img-slider-demo" data-slide-to="<?php echo $x; ?>"></li>
+		    	<li data-target="#img-slider-demo" data-slide-to="<?php echo absint( $x ); ?>"></li>
 		    <?php } ?> 
 		  </ul>
 		<?php endif ?>
@@ -263,58 +263,58 @@ foreach ( $data->images as $image ): ?>
 						if($img_count==0)
 						{ ?>
 							<div class="carousel-item active">
-						      <img src="<?php echo $url['0']; ?>" >
+						      <img src="<?php echo esc_url( $url['0'] ); ?>" alt="<?php echo esc_attr( Img_Slider_Helper::get_alt( $image ) ); ?>" >
 								<div class="img-slider-carousel-caption d-none d-md-block">
 									<?php if( ! $data->settings['hide_title']  ): ?>
-	                                    <h5 style="font-family: <?php echo $data->settings['font_family'] ?>;
+	                                    <h5 style="font-family: <?php echo esc_attr( $data->settings['font_family'] ); ?>;
 	                                    
 	                                    "><span style="
-	                                    font-size: <?php echo $data->settings['titleFontSize'] ?>px;
-	                                    color: <?php echo $data->settings['titleColor'] ?>;
-	                                    background-color: <?php echo $data->settings['titleBgColor'] ?>;
+	                                    font-size: <?php echo esc_attr( $data->settings['titleFontSize'] ); ?>px;
+	                                    color: <?php echo esc_attr( $data->settings['titleColor'] ); ?>;
+	                                    background-color: <?php echo esc_attr( $data->settings['titleBgColor'] ); ?>;
 	                                    			   padding: 5px;
 	                                    			   border-radius: 3px;
-	                                    "><?php echo $item_data['title']; ?></span></h5>
+	                                    "><?php echo wp_kses_post( $item_data['title'] ); ?></span></h5>
 	                                <?php endif ?>
 
 	                                <?php if( ! $data->settings['hide_description']  ): ?>
-										<p style="font-family: <?php echo $data->settings['font_family'] ?>;
+										<p style="font-family: <?php echo esc_attr( $data->settings['font_family'] ); ?>;
 	                                   
 										">
 										<span style="line-height: normal;
-										font-size: <?php echo $data->settings['captionFontSize'] ?>px;
-										color: <?php echo $data->settings['captionColor'] ?>;
-										background-color: <?php echo $data->settings['captionBgColor'] ?>;
+										font-size: <?php echo esc_attr( $data->settings['captionFontSize'] ); ?>px;
+										color: <?php echo esc_attr( $data->settings['captionColor'] ); ?>;
+										background-color: <?php echo esc_attr( $data->settings['captionBgColor'] ); ?>;
 													 padding: 5px;
 													 border-radius: 3px;
-										"><?php echo $item_data['description']; ?></span></p>
+										"><?php echo wp_kses_post( $item_data['description'] ); ?></span></p>
 									<?php endif ?>
 						  		</div>
 						    </div>
 						<?php } else { ?>
 							<div class="carousel-item">
-						      <img src="<?php echo $url['0']; ?>" >
+						      <img src="<?php echo esc_url( $url['0'] ); ?>" alt="<?php echo esc_attr( Img_Slider_Helper::get_alt( $image ) ); ?>" >
 						      <div class="img-slider-carousel-caption d-none d-md-block">
 								    <?php if( ! $data->settings['hide_title'] && !empty($item_data['title']) ): ?>
-	                                    <h5 style="font-family: <?php echo $data->settings['font_family'] ?>;">
+	                                    <h5 style="font-family: <?php echo esc_attr( $data->settings['font_family'] ); ?>;">
 	                                    <span style="
-	                                    font-size: <?php echo $data->settings['titleFontSize'] ?>px;
-	                                    color: <?php echo $data->settings['titleColor'] ?>;
-	                                    background-color: <?php echo $data->settings['titleBgColor'] ?>;
+	                                    font-size: <?php echo esc_attr( $data->settings['titleFontSize'] ); ?>px;
+	                                    color: <?php echo esc_attr( $data->settings['titleColor'] ); ?>;
+	                                    background-color: <?php echo esc_attr( $data->settings['titleBgColor'] ); ?>;
 	                                    padding: 5px;
 	                                    border-radius: 3px;
-	                                    "><?php echo $item_data['title']; ?></span></h5>
+	                                    "><?php echo wp_kses_post( $item_data['title'] ); ?></span></h5>
 	                                <?php endif ?>
 
 	                                <?php if( ! $data->settings['hide_description'] && !empty($item_data['description']) ): ?>
-										<p style="font-family: <?php echo $data->settings['font_family'] ?>;">
+										<p style="font-family: <?php echo esc_attr( $data->settings['font_family'] ); ?>;">
 										<span style="line-height: normal;
-										font-size: <?php echo $data->settings['captionFontSize'] ?>px;
-										color: <?php echo $data->settings['captionColor'] ?>;
-										background-color: <?php echo $data->settings['captionBgColor'] ?>;
+										font-size: <?php echo esc_attr( $data->settings['captionFontSize'] ); ?>px;
+										color: <?php echo esc_attr( $data->settings['captionColor'] ); ?>;
+										background-color: <?php echo esc_attr( $data->settings['captionBgColor'] ); ?>;
 														padding: 5px;
 														border-radius: 3px;
-										"><?php echo $item_data['description']; ?></span></p>
+										"><?php echo wp_kses_post( $item_data['description'] ); ?></span></p>
 									<?php endif ?>
 						  		</div>
 						    </div>

@@ -1,0 +1,59 @@
+/* Modern and Split designs, added in 2.0. Every rule starts with .iss, so other designs are not touched. */
+.iss.swiper-container { position: relative; overflow: hidden; border-radius: 18px; background: #15171c; }
+.iss .iss-slide { position: relative; height: auto; }
+.iss .iss-media img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 0; margin: 0; }
+.iss .iss-title, .iss .iss-desc { margin: 0; padding: 0; text-align: left; text-transform: none; }
+.iss .iss-title { font-weight: 700; line-height: 1.12; letter-spacing: -.01em; }
+.iss .iss-desc { line-height: 1.5; margin-top: 10px; }
+.iss .iss-text [style*="background-color"] { display: table; padding: 6px 14px; border-radius: 8px; }
+.iss .iss-link { position: absolute; inset: 0; z-index: 3; }
+.iss .iss-nav { display: flex; gap: 10px; z-index: 5; }
+.iss .iss-nav button { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: #fff; color: var(--iss-ctl, #15171c); box-shadow: none; cursor: pointer; transition: background .2s, color .2s; }
+.iss .iss-nav button:hover { background: var(--iss-ctl-bg-hover, #15171c); color: var(--iss-ctl-hover, #fff); }
+.iss .iss-nav button:focus-visible, .iss .iss-dots button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.iss .iss-dots { display: flex; gap: 7px; z-index: 5; }
+.iss .iss-dots .swiper-pagination-bullet { width: 9px; height: 9px; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 99px; background: #fff; opacity: .5; box-shadow: none; transition: width .25s, opacity .25s; }
+.iss .iss-dots .swiper-pagination-bullet-active { width: 28px; opacity: 1; }
+
+.iss.swiper-container { container-type: inline-size; width: 100%; }
+.iss .iss-text { overflow-wrap: normal; word-break: normal; }
+
+/* Modern: photo with the text on a soft fade */
+.iss-modern .iss-slide { aspect-ratio: 12 / 5; }
+.iss-modern .iss-media { position: absolute; inset: 0; }
+.iss-modern .iss-slide:has(.iss-text)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 10, 16, .78), rgba(8, 10, 16, .1) 60%, transparent); pointer-events: none; }
+.iss-modern .iss-text { position: absolute; z-index: 2; left: 36px; bottom: 34px; width: min(560px, calc(100% - 210px)); }
+.iss-modern .iss-nav { position: absolute; right: 28px; bottom: 30px; }
+.iss.iss-modern .iss-dots { position: absolute; right: 32px; bottom: 92px; left: auto; width: auto; justify-content: flex-end; }
+
+/* Split: photo on one side, coloured panel on the other */
+.iss-split.swiper-container { background: var(--iss-panel, #15171c); }
+.iss-split .iss-slide { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); background: var(--iss-panel, #15171c); }
+.iss-split .iss-slide:not(:has(.iss-text)) { grid-template-columns: 1fr; }
+.iss-split .iss-media { aspect-ratio: 1 / 1; min-height: 100%; }
+.iss-split .iss-text { display: flex; flex-direction: column; justify-content: center; padding: 28px 28px 116px; min-width: 0; }
+.iss-split .iss-nav { position: absolute; right: 24px; bottom: 24px; }
+.iss.iss-split .iss-dots { position: absolute; left: calc(60% + 28px); bottom: 88px; width: auto; }
+.iss .iss-dots .swiper-pagination-bullet:only-child { display: none; }
+
+@container (min-width: 860px) {
+	.iss-split .iss-media { aspect-ratio: 3 / 2; }
+	.iss-split .iss-text { padding: 40px 44px 110px; }
+	.iss-split .iss-nav { right: 40px; bottom: 34px; }
+	.iss.iss-split .iss-dots { left: calc(60% + 44px); bottom: 52px; }
+	.iss-modern .iss-text { left: 48px; bottom: 46px; }
+	.iss-modern .iss-nav { right: 40px; bottom: 42px; }
+	.iss.iss-modern .iss-dots { right: 44px; bottom: 106px; }
+}
+@container (max-width: 560px) {
+	.iss .iss-nav button { width: 40px; height: 40px; }
+	.iss-modern .iss-slide { aspect-ratio: 4 / 5; }
+	.iss-modern .iss-text { left: 20px; right: 20px; bottom: 80px; width: auto; }
+	.iss-modern .iss-nav { right: 18px; bottom: 20px; }
+	.iss.iss-modern .iss-dots { left: 20px; right: auto; bottom: 36px; }
+	.iss-split .iss-slide { grid-template-columns: 1fr; align-content: start; }
+	.iss-split .iss-media { aspect-ratio: 3 / 2; min-height: 0; }
+	.iss-split .iss-text { justify-content: flex-start; padding: 24px 20px 84px; }
+	.iss-split .iss-nav { right: 18px; bottom: 20px; }
+	.iss.iss-split .iss-dots { left: 20px; bottom: 36px; }
+}

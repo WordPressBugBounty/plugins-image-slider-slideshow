@@ -70,7 +70,7 @@ $numOfImages = $data->settings['numOfImages'];
 
 						$data->loader->set_template_data( $item_data ); ?>		
 					
-						<div class="item"><h4><img src="<?php echo $url['0']; ?>" style="height: 500px;"></h4></div>
+						<div class="item"><h4><img src="<?php echo esc_url( $url['0'] ); ?>" alt="<?php echo esc_attr( Img_Slider_Helper::get_alt( $image ) ); ?>" style="height: 500px;"></h4></div>
 			<?php endforeach; ?>
 	</div>	
 			<?php if (  $data->settings['hide_navigation'] ): ?>
@@ -84,9 +84,9 @@ $numOfImages = $data->settings['numOfImages'];
 </div>
 
 <script type="text/javascript">
-var auto_play = '<?php echo $auto_play; ?>';
-var slide_duration = '<?php echo $slide_duration; ?>';
-var numOfImages = '<?php echo $numOfImages; ?>';
+var auto_play = '<?php echo absint( $auto_play ); ?>';
+var slide_duration = '<?php echo absint( $slide_duration ); ?>';
+var numOfImages = '<?php echo absint( $numOfImages ); ?>';
 
 auto_play = (auto_play==1) ? true : false;
 

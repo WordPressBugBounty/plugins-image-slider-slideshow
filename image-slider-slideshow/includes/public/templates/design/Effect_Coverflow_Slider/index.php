@@ -72,9 +72,9 @@ $numOfImages = $data->settings['numOfImages'];
 
   <script type="text/javascript">
     
-    var auto_play = '<?php echo $auto_play; ?>';
-    var slide_duration = '<?php echo $slide_duration; ?>';
-    var numOfImages = '<?php echo $numOfImages; ?>';
+    var auto_play = '<?php echo absint( $auto_play ); ?>';
+    var slide_duration = '<?php echo absint( $slide_duration ); ?>';
+    var numOfImages = '<?php echo absint( $numOfImages ); ?>';
 
     auto_play = (auto_play==1) ? { delay: slide_duration, disableOnInteraction: false,} : false;
     //console.log(auto_play);

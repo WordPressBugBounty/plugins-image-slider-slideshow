@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  *
  */
@@ -12,9 +14,6 @@ class Img_Slider_Shortcode {
 
 		$this->loader  = new Img_Slider_Template_Loader();
 
-		add_shortcode( 'img-slider', array( $this, 'img_slider_shortcode_handler' ) );
-		add_shortcode( 'Img-Slider', array( $this, 'img_slider_shortcode_handler' ) );
-		add_action( 'wp_enqueue_scripts', array( $this, 'img_slider_scripts' ) );
 
 	}
 
@@ -44,6 +43,8 @@ class Img_Slider_Shortcode {
 		wp_enqueue_style( 'custom-slider-css', IMG_SLIDER_ASSETS . 'css/custom-slider.css', null, IMG_SLIDER_CURRENT_VERSION );
 		wp_enqueue_script( 'gallery-js', IMG_SLIDER_ASSETS . 'js/gallery.js', array(), IMG_SLIDER_CURRENT_VERSION, true );
 
+		wp_enqueue_style( 'img-slider-designs', IMG_SLIDER_ASSETS . 'css/img-slider-designs.css', array(), IMG_SLIDER_CURRENT_VERSION );
+
 		/*Swiper Master*/
 		wp_enqueue_style( 'swiper-master-css', IMG_SLIDER_ASSETS . 'css/swiper.min.css', null, IMG_SLIDER_CURRENT_VERSION );
 		wp_enqueue_script( 'swiper-master-js', IMG_SLIDER_ASSETS . 'js/swiper.min.js', array(), IMG_SLIDER_CURRENT_VERSION, false );
@@ -63,7 +64,7 @@ class Img_Slider_Shortcode {
 
 
 		if ( ! $atts['id'] ) {
-			return esc_html__( 'Gallery not found11', 'img-slider' );
+			return esc_html__( 'Slider not found', 'image-slider-slideshow' );
 		}
 
 		/* Generate uniq id for this gallery */
@@ -85,7 +86,7 @@ class Img_Slider_Shortcode {
 			) );
 
 			if ( empty( $gallery_posts ) ) {
-				return esc_html__( 'Gallery not found12', 'img-slider' );
+				return esc_html__( 'Slider not found', 'image-slider-slideshow' );
 			}
 
 			$atts['id'] = $gallery_posts[0]->ID;
@@ -115,7 +116,7 @@ class Img_Slider_Shortcode {
 		$images = apply_filters( 'img_slider_images', $images, $settings );
 
 		if ( empty( $settings ) || empty( $images ) ) {
-			return esc_html__( 'Gallery not found13', 'img-slider' );
+			return esc_html__( 'This slider has no images yet', 'image-slider-slideshow' );
 		}
 
 		
@@ -165,7 +166,7 @@ class Img_Slider_Shortcode {
 
 		
 		
-		echo $this->generate_gallery_css( $gallery_id, $settings );
+		echo $this->generate_gallery_css( $gallery_id, $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped values in generate_gallery_css().
 				
 		
 		$this->loader->set_template_data( $template_data );
@@ -179,12 +180,13 @@ class Img_Slider_Shortcode {
 	
 	private function generate_gallery_css( $gallery_id, $settings ) {
 
-		$css = "<style>";
+		$css_id = sanitize_html_class( $gallery_id );
+		$css    = "<style>";
 
 
-		$css .= "#{$gallery_id} .img-slider-item .caption { background-color: " . sanitize_hex_color($settings['captionColor']) . ";  }";
+		$css .= "#{$css_id} .img-slider-item .caption { background-color: " . sanitize_hex_color($settings['captionColor']) . ";  }";
 		if ( '' != $settings['captionColor'] || '' != $settings['captionFontSize'] ) {
-			$css .= "#{$gallery_id} .img-slider-item .figc {";
+			$css .= "#{$css_id} .img-slider-item .figc {";
 			if ( '' != $settings['captionColor'] ) {
 				$css .= 'color:' . sanitize_hex_color($settings['captionColor']) . ';';
 			}
@@ -192,18 +194,18 @@ class Img_Slider_Shortcode {
 		}
 
 		if ( '' != $settings['titleFontSize'] && 0 != $settings['titleFontSize'] ) {
-			$css .= "#{$gallery_id} .rpg-title {  font-size: " . absint($settings['titleFontSize']) . "px; }";
+			$css .= "#{$css_id} .rpg-title {  font-size: " . absint($settings['titleFontSize']) . "px; }";
 		}
 
-		$css .= "#{$gallery_id} { width:" . esc_attr($settings['width']) . ";}";
+		$css .= "#{$css_id} { width:" . esc_attr($settings['width']) . ";}";
 		
 
-		$css .= "#{$gallery_id}  p.description { color:" . sanitize_hex_color($settings['captionColor']) . ";font-size:" . absint($settings['captionFontSize']) . "px; }";
+		$css .= "#{$css_id}  p.description { color:" . sanitize_hex_color($settings['captionColor']) . ";font-size:" . absint($settings['captionFontSize']) . "px; }";
 
 		if ( '' != $settings['titleColor'] ) {
-			$css .= "#{$gallery_id}  .rpg-title { color:" . sanitize_hex_color($settings['titleColor']) . "; }";
+			$css .= "#{$css_id}  .rpg-title { color:" . sanitize_hex_color($settings['titleColor']) . "; }";
 		}else{
-			$css .= "#{$gallery_id}  .rpg-title { color:" . sanitize_hex_color($settings['captionColor']) . "; }";
+			$css .= "#{$css_id}  .rpg-title { color:" . sanitize_hex_color($settings['captionColor']) . "; }";
 		}
 
 		$css = apply_filters( 'img_slider_shortcode_css', $css, $gallery_id, $settings );

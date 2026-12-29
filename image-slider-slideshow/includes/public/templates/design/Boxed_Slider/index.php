@@ -11,8 +11,8 @@ $slide_duration = $data->settings['slide_duration'];
         width: auto;
         height: auto;
         padding: 5px 20px !important;
-        background: <?php echo $data->settings['controlsBgColor'] ?>; 
-        border-radius: <?php echo $data->settings['contorlsBgBorderRadius'] ?>%; 
+        background: <?php echo esc_attr( $data->settings['controlsBgColor'] ); ?>; 
+        border-radius: <?php echo esc_attr( $data->settings['contorlsBgBorderRadius'] ); ?>%; 
         background-position: -82px -22px;
         cursor: pointer;
         top: 45%;
@@ -30,8 +30,8 @@ $slide_duration = $data->settings['slide_duration'];
         padding: 5px 20px !important;
         width: auto;
         height: auto;
-        background: <?php echo $data->settings['controlsBgColor'] ?>; 
-        border-radius: <?php echo $data->settings['contorlsBgBorderRadius'] ?>%;
+        background: <?php echo esc_attr( $data->settings['controlsBgColor'] ); ?>; 
+        border-radius: <?php echo esc_attr( $data->settings['contorlsBgBorderRadius'] ); ?>%;
         cursor: pointer;
         top: 45%;
         margin-top: -25px;
@@ -40,19 +40,19 @@ $slide_duration = $data->settings['slide_duration'];
     }
 
     .img-slider-swiper-button-next:after, .img-slider-swiper-button-prev:after{
-        font-size: <?php echo $data->settings['contorlsFontSize'] ?>px; 
+        font-size: <?php echo esc_attr( $data->settings['contorlsFontSize'] ); ?>px; 
         font-weight: bold;
-        color: <?php echo $data->settings['controlsColor'] ?>;  
+        color: <?php echo esc_attr( $data->settings['controlsColor'] ); ?>;  
     }
 
     .img-slider-swiper-button-prev:hover,
     .img-slider-swiper-button-next:hover {
-        background: <?php echo $data->settings['controlsBgColorOnHover'] ?>;
+        background: <?php echo esc_attr( $data->settings['controlsBgColorOnHover'] ); ?>;
     }
 
     .img-slider-boxed-prev:hover .img-slider-swiper-button-prev:after,
     .img-slider-boxed-next:hover .img-slider-swiper-button-next:after{
-        color: <?php echo $data->settings['controlsColorOnHover'] ?>;
+        color: <?php echo esc_attr( $data->settings['controlsColorOnHover'] ); ?>;
     }
 
     .img-slider .swiper-slide img{
@@ -128,16 +128,16 @@ $slide_duration = $data->settings['slide_duration'];
 
                         $data->loader->set_template_data( $item_data ); ?>  
 
-                        <div class="swiper-slide" style="width:100px !important;"><img src="<?php echo esc_url($url['0']); ?>">
+                        <div class="swiper-slide" style="width:100px !important;"><img src="<?php echo esc_url( $url['0'] ); ?>" alt="<?php echo esc_attr( Img_Slider_Helper::get_alt( $image ) ); ?>">
                           <?php if($item_data['title']) { ?>
                             <div class="img-slider-boxed-caption d-md-block">
                                 <?php if ( ! $data->settings['hide_title'] ): ?>
                                     <h5 style="
-                                    font-size: <?php echo $data->settings['titleFontSize'] ?>px;
-                                    font-family: <?php echo $data->settings['font_family'] ?>;
-                                    color: <?php echo $data->settings['titleColor'] ?>;
-                                    background-color: <?php echo $data->settings['titleBgColor'] ?>;
-                                    "><?php echo $item_data['title']; ?></h5>
+                                    font-size: <?php echo esc_attr( $data->settings['titleFontSize'] ); ?>px;
+                                    font-family: <?php echo esc_attr( $data->settings['font_family'] ); ?>;
+                                    color: <?php echo esc_attr( $data->settings['titleColor'] ); ?>;
+                                    background-color: <?php echo esc_attr( $data->settings['titleBgColor'] ); ?>;
+                                    "><?php echo wp_kses_post( $item_data['title'] ); ?></h5>
                                 <?php endif ?>
                             </div>
                           <?php } ?>
@@ -155,7 +155,7 @@ $slide_duration = $data->settings['slide_duration'];
         display: flex;
         align-items: center;
         justify-content: center;">
-        <img src="<?php echo IMG_SLIDER_IMAGES .'dark.png'?>" >
+        <img src="<?php echo esc_url( IMG_SLIDER_IMAGES . 'dark.png' ); ?>" alt="">
      </div>
       <!-- Add Arrows -->
       <?php if ( ! $data->settings['hide_navigation'] ): ?>
@@ -169,8 +169,8 @@ $slide_duration = $data->settings['slide_duration'];
   </div>
   
   <script type="text/javascript">
-     var auto_play = '<?php echo $auto_play; ?>';
-     var slide_duration = '<?php echo $slide_duration; ?>';
+     var auto_play = '<?php echo absint( $auto_play ); ?>';
+     var slide_duration = '<?php echo absint( $slide_duration ); ?>';
 
      auto_play = (auto_play==1) ? { delay: slide_duration, disableOnInteraction: false,} : false;
      

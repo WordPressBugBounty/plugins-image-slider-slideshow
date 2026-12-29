@@ -1,89 +1,116 @@
 === Image Slider Slideshow ===
 Contributors: wptexture
 Donate link: https://testerwp.com/
-Tags:  Slider, Image slideshow, Slideshow, Photo slider
-Requires at least: 3.5.1
-Tested up to: 6.9
-Stable tag: 1.9
+Tags: image slider, slideshow, carousel, elementor slider, responsive slider
+Requires at least: 5.6
+Tested up to: 7.2
+Requires PHP: 7.2
+Stable tag: 3.0.0
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+
+Modern photo sliders and carousels. Pick a design, add photos and show the slider with a block, an Elementor widget or a shortcode.
 
 == Description ==
 
-Plugin useful for add slider in Post/Page. Responsive Image Slider plugin is an easy way to create responsive image slider. Image Slider Slideshow is a free WordPress plugin for image and content slider with super smooth hardware accelerated transitions. 
+Image Slider Slideshow turns your photos into a slider or carousel. Add photos, write a title, a text and a button for each one, pick a design and look at the preview while you work.
 
-Plugin supports touch navigation with pure swipe gesture, that you have never experienced before. Image Slider Slideshow  is a truly responsive and device friendly slider which works perfectly on all major devices. Image Slider Slideshow is an awesome layer slider as well, with the ability to add any HTML contents (texts, images, …) in layers. 
+It suits the top of a home page, portfolios, products, events and travel stories.
 
-It is easy to use, plus there are 8+ ready to use sample sliders for you.   Image Slider Slideshow  is the most complete among the best sliders.
+= 6 modern designs =
 
-You can use plugin for announce your sales and discounts Also useful for highlight the top projects or products, tell about your company and fulfill more business tasks with the best photo slider for WordPress. 
+* **Cinema**: one wide photo that slowly moves closer, with a very large title.
+* **Split Screen**: photo on one side, strong colour on the other.
+* **Peek Carousel**: the next and the last photo look in from the sides.
+* **Card Deck**: a pile of photos. The top one is thrown aside.
+* **Photo Rail**: a large photo with small ones beside it to pick from.
+* **Film Strip**: photos in their own width. Drag the strip.
 
-You can watch video for setup plugin 
+= Three ways to show a slider =
 
-https://youtu.be/Msa0rvge1SY
+* The block "Slider Slideshow"
+* The Elementor widget "Slider Slideshow". Show a saved slider, or pick photos and texts right in Elementor.
+* The shortcode `[img-slider id="12"]`
 
-== View Demo ==
+= What you can set =
 
-* [Free Plugin - Live Demos]( https://testerwp.com/demo/image-slider-slideshow/) 
-* [Pro Plugin - Live Demos]( https://testerwp.com/wp/image-slider-slideshow-pro/) 
+* Title, text and up to two buttons for each photo
+* Order: drag and drop, last one first, or random
+* Height, main colour, round corners, size of the title
+* The fonts of the design or the fonts of your theme
+* Photos that change by themselves, and the time for each one
+* What to show: title, text, buttons, arrows, dots
 
-* [Check Premium Plugin]( https://testerwp.com/product/image-slider-slideshow-pro/) 
+= Made for every visitor =
 
-== Features Of Plugin ==
- 
-* Responsive Design 
-* Bootstrap Supported 
-* 9 Designs
-* Compatible  with any WP Theme
-* Unlimited color Scheme
-* Unlimited Slides
-* East in setup 
-* Cross Browser Support
-* Interactive customizable elements like CTA-buttons, badges, texts and titles
-* Adjustable slide switching duration and swipe navigation
-* Pagination (markers, strokes, thumbnails, numbers)
-* Overlaying content slide by slide
-* Animation effects and all other features are supported on all devices.
+Sliders fit any screen and work with swipe, mouse and keyboard. A slider that moves by itself has a stop button and waits while the mouse is on it. Visitors who asked their device for less motion get no movement. Fonts load from your own site.
 
-== Features of Slider Slideshow Pro ==
+= Links =
 
-*21+ Amazing Layouts
-* Create a beautiful Slider layout inside your WordPress website.
-* Wheel and Carousal Layouts are available
-* Have Custom Height and Width settings in Slider
-* And also Slider thumbnail, navigation arrow, and dot setting
-* Each Layout has its own different setting
-* You can create a video slider too
-* Use video settings for the video slider
-* Text settings and fancy box settings
-* Panel and page settings available
-* Have Autoplay settings too
-* Mobile Compatibility View
-* You can add images with media Elementor, Beaver, and SiteOrigin Page Builder Support.
-* New Divi Page Builder Native Support.
-* New WP Templating Features
-* Custom CSS
-* Fully responsive
+* [Live demo](https://testerwp.com/demo/image-slider-slideshow/)
+* [Support forum](https://wordpress.org/support/plugin/image-slider-slideshow/)
 
-== Functionality and UI that matters ==
+= Pro version =
 
-Are you looking for a fully customizable Image Slider ? This plugin offers that helps you to advertise your sales and special offers, announce forthcoming events, highlight top products, tell about your company via photo or video slides, show the steps of product use, and more.
-Using several functional elements of the  plugin you can simultaneously provide greater usability and customization. Numerous styling options, premade layouts, navigation and slide settings – all at once to create a unique gallery slider.
-Demonstrate your best photos and videos with an interactive and engaging image plugin. Place the slider plugin code wherever you need it on the site – the tool will perfectly adapt to any space requirements you have. Fully-responsiveness for any user devices or browsers.
- 
+[Image Slider Slideshow Pro](https://testerwp.com/product/image-slider-slideshow-pro/) is a separate plugin with ten more designs, such as Cover Flow, Stories, Voices for customer quotes, and Before and After. Your sliders move over with the same look.
+
+== Installation ==
+
+1. In your dashboard, go to Plugins > Add New and search for "Image Slider Slideshow".
+2. Install and activate it.
+3. Go to Image Slider > Add slider. Add your photos, pick a design and publish.
+4. Add the block, the Elementor widget, or the shortcode to a page.
+
+== Frequently Asked Questions ==
+
+= Will updating to 3.0 change my existing sliders? =
+
+No. Sliders you made before keep their design and settings. To use a new design, edit the slider, pick one and click Update.
+
+= How do I show a slider? =
+
+Use the block or the Elementor widget, or copy the shortcode from the box "Show this slider" on the edit screen. In a theme file, use `<?php echo do_shortcode( '[img-slider id="12"]' ); ?>`.
+
+= How do I stop the photos from changing by themselves? =
+
+Edit the slider and untick "Change photos by itself" under Settings.
+
+= Does it load files from other sites? =
+
+No. Scripts, styles and fonts come from your own site.
+
+== Screenshots ==
+
+1. Cinema: a wide photo with a very large title.
+2. Split Screen: photo on one side, colour on the other.
+3. Card Deck: a pile of photos.
+4. The edit screen with photos, designs and preview.
+5. The widget in Elementor.
+
 == Changelog ==
 
-= 1.7 =
-* Features added
+= 3.0.0 =
+* New: six modern designs. Existing sliders keep the design they have.
+* New: widget for Elementor and a block.
+* New: one simple edit screen with a live preview for computer and phone.
+* New: up to two buttons for each photo, and no limit on the number of photos.
+* Changed: the files of the older designs load only when a slider uses one.
 
-= 1.4 =
-* Compatible with WordPress 5.9
+= 2.0.2 =
+* Fixed: pictures could be dropped when a slider was saved while the page was still loading.
 
-= 1.2 =
-* designing issue resolved
+= 2.0.1 =
+* Changed: new sample pictures and design previews, drawn for this plugin. Existing sliders are not affected.
 
-= 1.1 =
-* compatible with WordPress 5.6
+= 2.0 =
+* New: Modern and Split designs. Existing sliders keep the design they have.
+* Security: saving images now also checks that the user may edit that slider. Slider output is escaped.
+* Fixed: images now have alternative text for screen readers.
 
 = 1.0 =
 * First release.
+
+== Upgrade Notice ==
+
+= 3.0.0 =
+Six modern designs, an Elementor widget and a block. Your existing sliders keep their look.

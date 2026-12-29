@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 if ( ! class_exists( 'Gamajo_Template_Loader' ) ) {
   require IMG_SLIDER_LIBRARIES . 'class-gamajo-template-loader.php';
 }
